@@ -25,7 +25,18 @@ Light and Dark · Regular and Compact · a matching Web UI
 </div>
 
 > [!IMPORTANT]
-> **This is a macOS port of [Noorjahan for qBittorrent](https://github.com/chiefhamim/noorjahan-qbittorrent) by chiefhamim.** The original is made for Windows; this fork adds Mac versions of the four desktop themes and a Mac installer. The download links and pictures below belong to the original. There is no ready-made Mac download yet: [build and install it](#install-on-a-mac) with the steps below.
+> **This is a macOS port of [Noorjahan for qBittorrent](https://github.com/chiefhamim/noorjahan-qbittorrent) by chiefhamim.** The original is made for Windows; this fork adds Mac versions of the four desktop themes and a Mac installer. The download links and the other pictures further down belong to the original. There is no ready-made Mac download yet: [build and install it](#install-on-a-mac) with the steps below.
+
+<p align="center">
+  <img src=".github/assets/mac/main-light.png" alt="Main window on macOS, Light" width="49%">
+  <img src=".github/assets/mac/main-dark.png" alt="Main window on macOS, Dark" width="49%">
+</p>
+<p align="center">
+  <img src=".github/assets/mac/preferences-light.png" alt="Preferences on macOS, Light" width="49%">
+  <img src=".github/assets/mac/preferences-dark.png" alt="Preferences on macOS, Dark" width="49%">
+</p>
+
+<p align="center"><sub>qBittorrent 5.2.3 on macOS, Light and Dark.</sub></p>
 
 ## Install on a Mac
 
