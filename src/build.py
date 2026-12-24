@@ -1,9 +1,11 @@
 """Build Noorjahan Light / Dark .qbtheme bundles for qBittorrent 5.x.
 
-    python src/build.py [path-to-rcc.exe]
+    python src/build.py [--mac] [path-to-rcc.exe]
 
 Writes build/<variant>/ (readable folder theme, usable directly by pointing
 qBittorrent at its config.json) and dist/Noorjahan <Variant>-<VERSION>.qbtheme.
+--mac builds the macOS bundles (Noorjahan <Variant> Mac-<VERSION>.qbtheme)
+instead of the Windows ones.
 """
 import json, re, shutil, string, subprocess, sys
 from pathlib import Path
@@ -339,9 +341,47 @@ def scale_qss(qss):
     return out + COMPACT_EXTRA
 
 
-def build(t, rcc, compact=False):
+# ---- macOS: same design, text sizes and fallback font translated ------------
+# Qt counts 72 points to the inch on macOS and 96 on Windows, so the same "10pt"
+# is 10px there instead of 13px. Every px length (row, field and pill heights) is
+# measured against the Windows text, so the text has to come out at the same px.
+# 13px is also the size macOS itself uses for controls.
+WIN_FONTS = '"Inter", "Segoe UI Variable Text", "Segoe UI", sans-serif'
+MAC_FONTS = '"Inter", ".AppleSystemUIFont", "Helvetica Neue", sans-serif'
+
+# rules only the macOS bundles get
+MAC_EXTRA = """
+/* Windows draws the outline of a popup menu; Fusion on macOS leaves it to us */
+QMenu {
+    border: 1px solid $line;
+}
+"""
+
+
+def mac_chevron(t, icon):
+    """Sidebar section chevron, drawn at the right end of a canvas as large as the
+    199 x 18 indicator it fills. The 16px original relies on image-position, and
+    some Qt builds stretch it across the whole indicator instead."""
+    role, els, _ = UI[icon]
+    art = svg(role_colour(t, role), els, 18, t=t)
+    art = art.replace('width="18" height="18" viewBox="0 0 24 24">',
+                      'width="199" height="18" viewBox="0 0 199 18"><g transform="translate(181 0) scale(.75)">', 1)
+    return art.replace("</svg>", "</g></svg>")
+
+
+def mac_qss(qss, t):
+    assert WIN_FONTS in qss, "font stack not found"
+    qss = qss.replace(WIN_FONTS, MAC_FONTS)
+    qss = re.sub(r"(font-size\s*:\s*)([\d.]+)pt",
+                 lambda m: f"{m.group(1)}{round(float(m.group(2)) * 96 / 72)}pt", qss)
+    return qss + string.Template(MAC_EXTRA).substitute(t)
+
+
+def build(t, rcc, compact=False, mac=False):
     if compact:
         t = dict(t, variant=t["variant"] + " Compact")
+    if mac:
+        t = dict(t, variant=t["variant"] + " Mac")
     name = t["variant"].lower().replace(" ", "-")
     out = ROOT / "build" / name
     if out.exists():
@@ -352,6 +392,8 @@ def build(t, rcc, compact=False):
     qss = string.Template((SRC / "stylesheet.qss.tmpl").read_text(encoding="utf-8")).substitute(t)
     if compact:
         qss = scale_qss(qss)
+    if mac:
+        qss = mac_qss(qss, t)
     left = re.findall(r"\$[A-Za-z]+", qss)
     if left:
         sys.exit(f"unresolved tokens: {left}")
@@ -376,6 +418,9 @@ def build(t, rcc, compact=False):
         (out / "ui" / f"pill-{icon}.svg").write_text(data, encoding="utf-8")
     for icon, (role, els, size) in UI.items():
         (out / "ui" / f"{icon}.svg").write_text(svg(role_colour(t, role), els, size, t=t), encoding="utf-8")
+    if mac:
+        for icon in ("section-open", "section-closed"):
+            (out / "ui" / f"{icon}.svg").write_text(mac_chevron(t, icon), encoding="utf-8")
     # status bar footer card, drawn as a 9-slice border image (the status bar
     # ignores margins): 8px clear left/right/below, radius 12 (matching all cards).
     # Slices: top 12, sides 21, bottom 20.
@@ -474,9 +519,12 @@ def webui_icons():
 
 
 if __name__ == "__main__":
-    rcc = sys.argv[1] if len(sys.argv) > 1 else "rcc"
+    args = [a for a in sys.argv[1:] if a != "--mac"]
+    mac = "--mac" in sys.argv[1:]
+    rcc = args[0] if args else "rcc"
     for theme in (LIGHT, DARK):
-        build(theme, rcc)
+        build(theme, rcc, mac=mac)
     for theme in (LIGHT, DARK):
-        build(theme, rcc, compact=True)
-    webui_icons()
+        build(theme, rcc, compact=True, mac=mac)
+    if not mac:
+        webui_icons()

@@ -1,0 +1,25 @@
+Noorjahan for qBittorrent - macOS
+=================================
+
+1. Open qBittorrent once if you never have, then quit it (Cmd+Q).
+2. Open Terminal, type  bash  and a space, drag install-mac.sh into the window
+   and press Enter.
+3. Pick Light, Dark, Light Compact or Dark Compact, then open qBittorrent.
+
+It installs the Inter font for your user, copies the four themes to
+~/Library/Application Support/qBittorrent/themes and backs up qBittorrent.ini
+before changing it. No admin password is needed and nothing is deleted.
+
+By hand: qBittorrent > Preferences > Behavior: tick "Use custom UI Theme", choose
+a "Mac" .qbtheme file, set Style to Fusion and Color scheme to Light or Dark to
+match, then restart qBittorrent.
+
+Use the files with "Mac" in the name: the Windows ones show text about 25% too
+small on macOS.
+
+To go back: untick "Use custom UI Theme", set Style and Color scheme to System,
+and restart qBittorrent.
+
+Inter is by The Inter Project Authors, SIL Open Font License 1.1 (fonts/OFL.txt).
+Noorjahan is by chiefhamim, GPL-2.0-or-later:
+https://github.com/chiefhamim/noorjahan-qbittorrent

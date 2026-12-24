@@ -92,6 +92,16 @@ The theme works without Inter and falls back to Segoe UI. Inter gives the exact 
 
 </details>
 
+<details>
+<summary><b>macOS (experimental)</b></summary>
+<br>
+
+Build the Mac themes (see *Build from source*), put `setup/install-mac.sh` next to them, quit qBittorrent and run `bash install-mac.sh`. By hand: in **Preferences › Behavior** choose a `Mac` `.qbtheme`, set **Style** to **`Fusion`** and **Color scheme** to match, then restart.
+
+Use the files with `Mac` in the name. Qt counts 72 points to the inch on macOS and 96 on Windows, so the Windows files show text about 25% too small there.
+
+</details>
+
 > [!TIP]
 > In **Behavior › Transfer List**, turn on **Make progress bars follow text colors** so every bar matches its torrent: blue while downloading, green while seeding.
 
@@ -177,6 +187,8 @@ The repo holds the theme source (`src/`), the Windows installer (`setup/`) and t
 ```bash
 python src/build.py <path-to-rcc.exe>
 ```
+
+Add `--mac` for the macOS bundles (`Noorjahan Light Mac-1.3.2.qbtheme` and so on).
 
 This writes `build/light`, `build/dark`, `build/light-compact`, `build/dark-compact` and the four bundles in `dist/`, named with the `VERSION` set in `src/build.py` (`Noorjahan Light-1.3.2.qbtheme` and so on).
 
