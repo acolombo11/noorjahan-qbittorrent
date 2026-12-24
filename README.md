@@ -24,6 +24,23 @@ Light and Dark · Regular and Compact · a matching Web UI
 
 </div>
 
+> [!IMPORTANT]
+> **This is a macOS port of [Noorjahan for qBittorrent](https://github.com/chiefhamim/noorjahan-qbittorrent) by chiefhamim.** The original is made for Windows; this fork adds Mac versions of the four desktop themes and a Mac installer. The download links and pictures below belong to the original. There is no ready-made Mac download yet: [build and install it](#install-on-a-mac) with the steps below.
+
+## Install on a Mac
+
+You need Python 3.12 or newer. Open qBittorrent once if you never have, then quit it (`Cmd+Q`) and run:
+
+```bash
+git clone https://github.com/acolombo11/noorjahan-qbittorrent
+cd noorjahan-qbittorrent
+python3 -m venv .venv && .venv/bin/pip install PySide6-Essentials
+.venv/bin/python src/build.py --mac "$(find "$PWD/.venv" -name rcc -type f | head -1)"
+cp setup/install-mac.sh dist/ && bash dist/install-mac.sh
+```
+
+The installer copies the themes, backs up `qBittorrent.ini` and asks which theme to turn on. For the exact look, install the free [Inter](https://rsms.me/inter/) font first; without it the theme uses the macOS system font.
+
 <br>
 
 <p align="center">
