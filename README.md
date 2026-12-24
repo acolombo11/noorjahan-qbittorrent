@@ -100,6 +100,8 @@ Build the Mac themes (see *Build from source*), put `setup/install-mac.sh` next 
 
 Use the files with `Mac` in the name. Qt counts 72 points to the inch on macOS and 96 on Windows, so the Windows files show text about 25% too small there.
 
+Checked on a Mac with qBittorrent 5.2.3. Some things are up to macOS, Qt or qBittorrent, not the theme: the title bar keeps its system grey, menus have no icons and underline their shortcut letters, and up to 5.2 the toolbar has gaps instead of separator lines.
+
 </details>
 
 > [!TIP]

@@ -40,7 +40,8 @@ for v in "Light" "Dark" "Light Compact" "Dark Compact"; do
 done
 
 # 1. Inter font ---------------------------------------------------------------
-if [ -f "$font_dir/Inter.ttf" ] || { [ -z "$test_root" ] && ls "$font_dir"/Inter*.[ot]t[fc] /Library/Fonts/Inter*.[ot]t[fc] 2>/dev/null | grep -qvi "display\|tight"; }; then
+# (ls fails when either folder has no match, which pipefail would report as "not installed")
+if [ -f "$font_dir/Inter.ttf" ] || { [ -z "$test_root" ] && { ls "$font_dir"/Inter*.[ot]t[fc] /Library/Fonts/Inter*.[ot]t[fc] 2>/dev/null || true; } | grep -vi "display\|tight" >/dev/null; }; then
     say "[ok] Inter is already installed."
 elif [ -f "$here/fonts/Inter.ttf" ]; then
     mkdir -p "$font_dir"

@@ -355,6 +355,27 @@ MAC_EXTRA = """
 QMenu {
     border: 1px solid $line;
 }
+
+/* qBittorrent asks for a unified title bar on macOS, and Qt then leaves the main
+   window itself unpainted: the grey system window showed through every transparent
+   strip. The title bar keeps that grey; the toolbar and footer get the canvas. */
+MainWindow > QToolBar,
+QStatusBar {
+    background-color: $canvas;
+}
+
+/* On macOS qBittorrent swaps the toolbar's separators for plain widgets. From 5.3
+   they are full-height 1px lines: make them the 17px separator of the Windows
+   toolbar, a 20px line with 8px each side. Up to 5.2 they are empty 16px spacers
+   and stay that way: the queue buttons' spacer remains when those are hidden, so
+   lines there would show up doubled. */
+QToolBar > .QWidget[autoFillBackground="true"] {
+    min-width: 17px;
+    max-width: 17px;
+    min-height: 20px;
+    max-height: 20px;
+    background: transparent url(":/uitheme/ui/toolbar-separator.svg") no-repeat center;
+}
 """
 
 
@@ -421,6 +442,9 @@ def build(t, rcc, compact=False, mac=False):
     if mac:
         for icon in ("section-open", "section-closed"):
             (out / "ui" / f"{icon}.svg").write_text(mac_chevron(t, icon), encoding="utf-8")
+        (out / "ui" / "toolbar-separator.svg").write_text(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="20" viewBox="0 0 1 20">'
+            f'<rect width="1" height="20" fill="{t["line"]}"/></svg>\n', encoding="utf-8")
     # status bar footer card, drawn as a 9-slice border image (the status bar
     # ignores margins): 8px clear left/right/below, radius 12 (matching all cards).
     # Slices: top 12, sides 21, bottom 20.
